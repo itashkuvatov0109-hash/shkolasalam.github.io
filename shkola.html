@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Гармония | Современная школа будущего</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* containers & utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e3c72, #2b4e8c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 700px;
+      margin-bottom: 48px;
+      border-left: 4px solid #f97316;
+      padding-left: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #f97316;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f97316;
+      color: #f97316;
+    }
+
+    .btn-outline:hover {
+      background: #f97316;
+      color: white;
+    }
+
+    .btn:hover {
+      background-color: #e05f00;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(249,115,22,0.2);
+    }
+
+    /* header / navbar */
+    header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(0px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: #f97316;
+    }
+
+    .logo span {
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #1e3c72, #2b4e8c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e293b;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #f97316;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(120deg, #eef2ff 0%, #ffffff 100%);
+      padding: 60px 0 80px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: #fff2e5;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      color: #f97316;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 32px;
+      max-width: 550px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 32px;
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #f97316;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: url('https://placehold.co/600x450/EBF4FF/2c3e66?text=📚+School+Atmosphere') no-repeat center center/cover;
+      border-radius: 32px;
+      min-height: 320px;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+      background-size: cover;
+    }
+
+    /* cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      transition: all 0.3s;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -12px rgba(249,115,22,0.12);
+      border-color: #fef3e8;
+    }
+
+    .feature-icon {
+      background: #fff4ed;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .feature-icon i {
+      font-size: 2rem;
+      color: #f97316;
+    }
+
+    .feature-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    /* teachers */
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .teacher-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+
+    .teacher-img {
+      background: #d9e6f5;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .teacher-card h4 {
+      font-size: 1.4rem;
+      margin-top: 20px;
+    }
+
+    .teacher-card p {
+      color: #f97316;
+      font-weight: 500;
+      margin: 8px 0 16px;
+    }
+
+    .teacher-card .bio {
+      padding: 0 20px 24px;
+      color: #475569;
+    }
+
+    /* timetable preview */
+    .timetable-preview {
+      background: white;
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #edf2f7;
+    }
+
+    .timetable-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #eef2ff;
+    }
+
+    /* contact form */
+    .contact-flex {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-form {
+      flex: 1;
+      background: white;
+      padding: 32px;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 28px;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+    }
+
+    .contact-info i {
+      color: #f97316;
+      width: 32px;
+      font-size: 1.3rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #2d3a5e;
+      padding-top: 28px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">
+      <i class="fas fa-chalkboard-user"></i>
+      <span>Школа «Гармония»</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">О школе</a></li>
+      <li><a href="#directions">Направления</a></li>
+      <li><a href="#teachers">Преподаватели</a></li>
+      <li><a href="#schedule">Расписание</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <div class="mobile-menu" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-star-of-life"></i> 25 лет excellence</div>
+        <h1>Образование,<br> которое вдохновляет</h1>
+        <p>Современные методики, любовь к знаниям и индивидуальный подход к каждому ученику. Будущее начинается здесь.</p>
+        <a href="#contact" class="btn"><i class="fas fa-pen-fancy"></i> Записаться на тур</a>
+        <div class="hero-stats">
+          <div class="stat"><h3>450+</h3><p>Учеников</p></div>
+          <div class="stat"><h3>48</h3><p>Классов</p></div>
+          <div class="stat"><h3>32</h3><p>Кружка</p></div>
+        </div>
+      </div>
+      <div class="hero-image" style="background-image: url('https://images.pexels.com/photos/5212341/pexels-photo-5212341.jpeg?auto=compress&cs=tinysrgb&w=600'); background-size: cover; background-position: center;"></div>
+    </div>
+  </section>
+
+  <!-- О школе -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">О школе «Гармония»</h2>
+      <div class="section-subtitle">Пространство, где развивают таланты и формируют личность</div>
+      <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center;">
+        <div style="flex:1.2;">
+          <p style="font-size:1.1rem; margin-bottom:20px;">Наша школа основана в 1999 году с миссией дать качественное образование, объединяя традиции и инновации. Мы гордимся выпускниками, поступающими в лучшие вузы страны, и победителями олимпиад.</p>
+          <p style="margin-bottom:20px;">Углубленное изучение языков, IT-классы, STEAM-лаборатории и психологическая поддержка — всё это помогает каждому ребёнку раскрыть потенциал. Наш девиз: <strong>«Учим мыслить, вдохновляем творить»</strong>.</p>
+          <div><i class="fas fa-check-circle" style="color:#f97316;"></i> Аккредитация и лицензия</div>
+          <div><i class="fas fa-check-circle" style="color:#f97316;"></i> Учебный центр международного уровня</div>
+        </div>
+        <div style="flex:0.9; background:#eef2ff; border-radius: 32px; padding: 24px; text-align: center;">
+          <i class="fas fa-quote-left" style="font-size:2rem; color:#f97316; opacity:0.5;"></i>
+          <p style="font-style:italic; margin:16px 0;">«Гармония стала для меня второй семьёй. Здесь я нашёл друзей и любимых учителей»</p>
+          <p>— Александр, выпускник 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Направления / Предметы -->
+  <section id="directions" style="background: #ffffff;">
+    <div class="container">
+      <h2 class="section-title">Ключевые направления</h2>
+      <div class="section-subtitle">Современные профили и уникальные программы</div>
+      <div class="cards-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>IT & Технологии</h3>
+          <p>Программирование, робототехника, 3D-моделирование и кибербезопасность с 5 класса.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-language"></i></div>
+          <h3>Лингвистика</h3>
+          <p>Английский, немецкий, китайский. Разговорные клубы и международные стажировки.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-flask"></i></div>
+          <h3>Естественные науки</h3>
+          <p>Лаборатории физики, химии, биологии. Проектная деятельность с вузами-партнёрами.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-palette"></i></div>
+          <h3>Искусство & Дизайн</h3>
+          <p>Художественная студия, театр, вокал и медиа-класс для юных творцов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преподаватели -->
+  <section id="teachers" style="background: #f8fafc;">
+    <div class="container">
+      <h2 class="section-title">Наши наставники</h2>
+      <div class="section-subtitle">Профессионалы, любящие своё дело</div>
+      <div class="teachers-grid">
+        <div class="teacher-card">
+          <div class="teacher-img"><i class="fas fa-user-graduate" style="font-size: 70px; color:#2c3e66;"></i></div>
+          <h4>Елена Викторовна</h4>
+          <p>Учитель математики</p>
+          <div class="bio">Педагог высшей категории, автор учебных пособий. Любит олимпиадные задачи и проекты.</div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img"><i class="fas fa-chalkboard-user" style="font-size: 70px; color:#2c3e66;"></i></div>
+          <h4>Алексей Сергеевич</h4>
+          <p>ИТ-наставник / информатика</p>
+          <div class="bio">Практикующий разработчик, руководитель робоклуба. Учит создавать игры и приложения.</div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img"><i class="fas fa-globe" style="font-size: 70px; color:#2c3e66;"></i></div>
+          <h4>Марина Андреевна</h4>
+          <p>Учитель английского языка</p>
+          <div class="bio">Кембриджский сертификат CELTA, разговорный клуб, подготовка к международным экзаменам.</div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img"><i class="fas fa-dna" style="font-size: 70px; color:#2c3e66;"></i></div>
+          <h4>Дмитрий Павлович</h4>
+          <p>Биология / химия</p>
+          <div class="bio">Исследовательские экспедиции, призёр школьных олимпиад — его ученики.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Расписание / пример -->
+  <section id="schedule">
+    <div class="container">
+      <h2 class="section-title">Пример расписания (5-й класс)</h2>
+      <div class="section-subtitle">Гибкий график с фокусом на развитие soft skills</div>
+      <div class="timetable-preview">
+        <div class="timetable-row"><span><strong>Понедельник</strong></span><span>Математика | Русский язык | Английский | Физкультура | Литература</span></div>
+        <div class="timetable-row"><span><strong>Вторник</strong></span><span>История | Биология | Информатика | ИЗО | Проектная деятельность</span></div>
+        <div class="timetable-row"><span><strong>Среда</strong></span><span>Алгебра | Физика | География | Английский | Робототехника (кружок)</span></div>
+        <div class="timetable-row"><span><strong>Четверг</strong></span><span>Литература | Химия | ОБЖ | Музыка | Шахматы / Творческая мастерская</span></div>
+        <div class="timetable-row"><span><strong>Пятница</strong></span><span>Обществознание | Математика | 2 иностранный | Физкультура | Классный час</span></div>
+      </div>
+      <div style="margin-top: 30px; text-align: center;">
+        <span class="btn-outline btn"><i class="far fa-calendar-alt"></i> Полное расписание по запросу</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты и форма -->
+  <section id="contact" style="background: #ffffff;">
+    <div class="container">
+      <h2 class="section-title">Свяжитесь с нами</h2>
+      <div class="section-subtitle">Приёмная комиссия ответит на все вопросы</div>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> <span>г. Москва, ул. Образовательная, 12, корпус 1</span></div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span>+7 (495) 123-45-67</span></div>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> <span>hello@harmony-school.ru</span></div>
+          <div class="contact-detail"><i class="fas fa-clock"></i> <span>Пн–Пт: 08:30 – 18:00, Сб: 10:00 – 14:00</span></div>
+          <div style="margin-top: 32px;">
+            <i class="fab fa-vk fa-2x" style="margin-right: 20px; color:#2c3e66;"></i>
+            <i class="fab fa-telegram fa-2x" style="margin-right: 20px; color:#2c3e66;"></i>
+            <i class="fab fa-whatsapp fa-2x" style="color:#2c3e66;"></i>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="margin-bottom: 20px;">Оставьте заявку</h3>
+          <form id="schoolForm">
+            <div class="input-group"><input type="text" id="name" placeholder="Ваше имя" required></div>
+            <div class="input-group"><input type="email" id="email" placeholder="Email" required></div>
+            <div class="input-group"><textarea rows="3" placeholder="Сообщение / вопрос о поступлении"></textarea></div>
+            <button type="submit" class="btn" style="width:100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+          </form>
+          <p id="formFeedback" style="margin-top: 18px; font-size: 0.9rem; color: #10b981;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px;">
+      <div><i class="fas fa-school" style="font-size: 2rem; margin-bottom: 12px; color:#f97316;"></i><br>«Гармония» — школа полного дня с уникальной атмосферой.</div>
+      <div><strong>Навигация</strong><br><a href="#about" style="color:#cbd5e1; text-decoration:none;">О школе</a><br><a href="#teachers" style="color:#cbd5e1; text-decoration:none;">Преподаватели</a><br><a href="#schedule" style="color:#cbd5e1; text-decoration:none;">Расписание</a></div>
+      <div><strong>Наши соцсети</strong><br>VK • Telegram • YouTube</div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Школа «Гармония». Все права защищены. <br> Лицензия № 0987 от 15 марта 2020</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // мобильное меню
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  if(mobileBtn) {
+    mobileBtn.addEventListener('click', () => {
+      if(navLinks.style.display === 'flex') {
+        navLinks.style.display = 'none';
+      } else {
+        navLinks.style.display = 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '80px';
+        navLinks.style.left = '0';
+        navLinks.style.width = '100%';
+        navLinks.style.backgroundColor = 'white';
+        navLinks.style.padding = '24px';
+        navLinks.style.gap = '18px';
+        navLinks.style.boxShadow = '0 20px 30px rgba(0,0,0,0.05)';
+        navLinks.style.zIndex = '99';
+      }
+    });
+  }
+  window.addEventListener('resize', () => {
+    if(window.innerWidth > 850 && navLinks) {
+      navLinks.style.display = '';
+      navLinks.style.flexDirection = '';
+      navLinks.style.position = '';
+      navLinks.style.width = '';
+      navLinks.style.backgroundColor = '';
+      navLinks.style.padding = '';
+      navLinks.style.gap = '';
+      navLinks.style.boxShadow = '';
+    } else if(window.innerWidth <= 850 && navLinks.style.display === 'flex') {
+      // keep as is if needed
+    }
+  });
+
+  // простой обработчик формы
+  const form = document.getElementById('schoolForm');
+  const feedback = document.getElementById('formFeedback');
+  if(form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('name').value.trim();
+      const emailInput = document.getElementById('email').value.trim();
+      if(nameInput && emailInput) {
+        feedback.innerHTML = '<i class="fas fa-check-circle"></i> Спасибо, ' + nameInput + '! Мы свяжемся с вами в ближайшее время.';
+        feedback.style.color = '#10b981';
+        form.reset();
+      } else {
+        feedback.innerHTML = 'Пожалуйста, заполните имя и email.';
+        feedback.style.color = '#e53e3e';
+      }
+      setTimeout(() => {
+        feedback.innerHTML = '';
+      }, 4000);
+    });
+  }
+</script>
+</body>
+</html>
